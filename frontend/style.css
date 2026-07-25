@@ -1,0 +1,765 @@
+/*
+ * Variables de diseño globales.
+ * Paleta de colores oscura inspirada en interfaces de desarrollo modernas.
+ * Todas las secciones del proyecto referencian estas variables para mantener consistencia.
+ */
+:root {
+    --bg-app: #0d1117;
+    --bg-sidebar: #161b22;
+    --bg-card: rgba(22, 27, 34, 0.7);
+    --border-color: rgba(48, 54, 61, 0.8);
+    --text-primary: #f0f6fc;
+    --text-secondary: #8b949e;
+    --accent: #58a6ff;
+    --accent-hover: #1f6feb;
+    --accent-glow: rgba(88, 166, 255, 0.15);
+    --success: #3fb950;
+    --danger: #f85149;
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --shadow-premium: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reinicio de márgenes y modelo de caja */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Contenedor principal: grid de dos columnas (barra lateral + área de chat) */
+.app-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Barra lateral izquierda */
+.sidebar {
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    margin-bottom: 28px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logo-icon {
+    color: var(--accent);
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.accent-text {
+    color: var(--accent);
+}
+
+.sidebar-subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Secciones de la barra lateral (carga de archivo, lista de docs) */
+.sidebar-section {
+    margin-bottom: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-premium);
+    backdrop-filter: blur(8px);
+}
+
+.sidebar-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+}
+
+/* Grupos de etiqueta + control de formulario */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.input-group label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Estilos base compartidos para select e input de texto */
+select,
+input[type="text"] {
+    background-color: #0d1117;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+    transition: var(--transition-smooth);
+    width: 100%;
+}
+
+select:focus,
+input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Zona de arrastre para carga de archivos */
+.dropzone {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    background-color: rgba(13, 17, 23, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+    border-color: var(--accent);
+    background-color: rgba(88, 166, 255, 0.05);
+}
+
+.file-icon {
+    font-size: 28px;
+    color: var(--text-secondary);
+    transition: var(--transition-smooth);
+}
+
+.dropzone:hover .file-icon {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.dropzone p {
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+.file-limits {
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+/* Fila que muestra el nombre del archivo seleccionado antes de subir */
+.selected-file-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(88, 166, 255, 0.1);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    animation: fadeIn 0.3s ease;
+}
+
+.file-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 2px;
+    transition: var(--transition-smooth);
+}
+
+.btn-remove:hover {
+    color: var(--danger);
+}
+
+/* Botón principal de acción (indexar documento) */
+.btn-primary {
+    background-color: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #0d1117;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px;
+    transition: var(--transition-smooth);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    background-color: #21262d;
+    color: #8b949e;
+    cursor: not-allowed;
+}
+
+/* Botón de texto para acciones secundarias (limpiar base de datos) */
+.btn-action-text {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: var(--transition-smooth);
+}
+
+.btn-action-text:hover {
+    color: var(--danger);
+}
+
+/* Lista de documentos indexados */
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.docs-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    max-height: 380px;
+}
+
+.doc-list-container {
+    overflow-y: auto;
+    flex-grow: 1;
+    margin-top: 4px;
+}
+
+.doc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.doc-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background-color: #0d1117;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 12px;
+    transition: var(--transition-smooth);
+}
+
+.doc-item:hover {
+    border-color: var(--accent);
+}
+
+.doc-item-title {
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doc-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Etiquetas de categoría en la lista de documentos */
+.badge {
+    font-size: 9px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 12px;
+    text-transform: uppercase;
+}
+
+.badge-legal {
+    background-color: rgba(255, 127, 80, 0.15);
+    color: #ff7f50;
+    border: 1px solid rgba(255, 127, 80, 0.3);
+}
+
+.badge-rh {
+    background-color: rgba(72, 61, 139, 0.15);
+    color: #8a2be2;
+    border: 1px solid rgba(72, 61, 139, 0.3);
+}
+
+.badge-financiero {
+    background-color: rgba(63, 185, 80, 0.15);
+    color: #3fb950;
+    border: 1px solid rgba(63, 185, 80, 0.3);
+}
+
+.badge-estrategico {
+    background-color: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.badge-sistemas {
+    background-color: rgba(88, 166, 255, 0.15);
+    color: #58a6ff;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+}
+
+.badge-marketing {
+    background-color: rgba(219, 112, 147, 0.15);
+    color: #db7093;
+    border: 1px solid rgba(219, 112, 147, 0.3);
+}
+
+.badge-comunicacion {
+    background-color: rgba(0, 206, 209, 0.15);
+    color: #00ced1;
+    border: 1px solid rgba(0, 206, 209, 0.3);
+}
+
+.badge-default {
+    background-color: rgba(139, 148, 158, 0.15);
+    color: #8b949e;
+    border: 1px solid rgba(139, 148, 158, 0.3);
+}
+
+.no-docs-message {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Indicador de conexión en la parte inferior de la barra lateral */
+.system-status {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.status-indicator.online {
+    background-color: var(--success);
+    box-shadow: 0 0 8px var(--success);
+}
+
+.status-indicator.offline {
+    background-color: var(--danger);
+    box-shadow: 0 0 8px var(--danger);
+}
+
+/* Contenedor principal del área de chat */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #0d1117;
+}
+
+.chat-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(22, 27, 34, 0.4);
+}
+
+.chat-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.chat-header p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.user-badge {
+    background-color: rgba(240, 246, 252, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/*
+ * Área de historial de mensajes.
+ * height: 0 y min-height: 0 son necesarios para que flex-grow funcione correctamente
+ * dentro de un flex container y no empuje el footer (barra de escritura) fuera de pantalla.
+ */
+.chat-messages {
+    flex-grow: 1;
+    height: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    display: flex;
+    gap: 16px;
+    max-width: 80%;
+    animation: slideUp 0.3s ease;
+}
+
+.message.user-msg {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message.bot-msg,
+.message.system-msg {
+    align-self: flex-start;
+}
+
+/* Avatares del bot y del usuario */
+.bot-avatar,
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bot-avatar {
+    background-color: rgba(88, 166, 255, 0.15);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.user-avatar {
+    background-color: rgba(240, 246, 252, 0.1);
+    border: 1px solid var(--text-secondary);
+    color: var(--text-primary);
+}
+
+/* Burbuja de contenido del mensaje */
+.message-content {
+    background-color: rgba(22, 27, 34, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.message.user-msg .message-content {
+    background-color: var(--accent-hover);
+    border-color: var(--accent);
+    color: #ffffff;
+    border-bottom-right-radius: 2px;
+}
+
+.message.bot-msg .message-content {
+    border-bottom-left-radius: 2px;
+}
+
+.message-content p {
+    margin-bottom: 8px;
+}
+
+.message-content p:last-child {
+    margin-bottom: 0;
+}
+
+.message-content strong {
+    color: #ffffff;
+}
+
+.message.user-msg .message-content strong {
+    color: #ffffff;
+}
+
+/* Botones de preguntas de acceso rápido en el mensaje de bienvenida */
+.quick-queries {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.quick-query-btn {
+    background-color: #0d1117;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--accent);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 10px 14px;
+    text-align: left;
+    transition: var(--transition-smooth);
+    width: 100%;
+}
+
+.quick-query-btn:hover {
+    border-color: var(--accent);
+    background-color: rgba(88, 166, 255, 0.05);
+    transform: translateX(4px);
+}
+
+/* Pie de página con el campo de escritura y controles de filtro */
+.chat-input-area {
+    padding: 24px;
+    border-top: 1px solid var(--border-color);
+    background-color: rgba(22, 27, 34, 0.4);
+}
+
+.chat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.input-controls {
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Selector de filtro de categoría para acotar las búsquedas */
+.category-filter-select {
+    width: auto;
+    min-width: 180px;
+    font-size: 12px;
+    background-color: #0d1117;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 60px 14px 16px;
+    border-radius: 12px;
+    font-size: 15px;
+    background-color: #161b22;
+}
+
+/* Botón de envío posicionado sobre el campo de texto */
+.btn-send {
+    position: absolute;
+    right: 8px;
+    background-color: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #0d1117;
+    cursor: pointer;
+    font-size: 16px;
+    height: 38px;
+    width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.btn-send:hover {
+    background-color: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+/* Spinner de carga durante la subida de archivos */
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(13, 17, 23, 0.3);
+    border-radius: 50%;
+    border-top-color: #0d1117;
+    animation: spin 0.8s linear infinite;
+}
+
+/* Indicador de escritura animado mientras el modelo genera la respuesta */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Sección de fuentes citadas al final de cada respuesta del bot */
+.sources-container {
+    margin-top: 12px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+.sources-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.sources-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.source-tag {
+    background-color: rgba(88, 166, 255, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+}
+
+.source-tag i {
+    font-size: 10px;
+}
+
+/* Animaciones */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(0.6);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

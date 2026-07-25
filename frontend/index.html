@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AluraCorp SaaS - Asistente de Soporte & Documentación</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Panel -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-layer-group logo-icon"></i>
+                    <span>AluraCorp <span class="accent-text">SaaS</span></span>
+                </div>
+                <p class="sidebar-subtitle">Plataforma Digital — Soporte IA</p>
+            </div>
+
+            <!-- Upload Section -->
+            <section class="sidebar-section upload-section">
+                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Cargar Documento</h3>
+                <form id="upload-form" class="upload-form">
+                    <div class="input-group">
+                        <label for="doc-category">Categoría</label>
+                        <select id="doc-category" required>
+                            <option value="Operacional">Base de Conocimiento del Producto</option>
+                            <option value="Comunicación Interna">FAQ de Soporte</option>
+                            <option value="Legal">Política de Privacidad</option>
+                            <option value="Marketing">Planes y Precios</option>
+                            <option value="Legal">Términos de Uso</option>
+                            <option value="Financiero">Métricas y Suscripciones</option>
+                            <option value="Datos y Sistemas">Configuración e Integración</option>
+                            <option value="Estratégico">Presentación del Producto</option>
+                        </select>
+                    </div>
+
+                    <div class="dropzone" id="dropzone">
+                        <i class="fa-regular fa-file-pdf file-icon" id="dropzone-icon"></i>
+                        <p id="dropzone-text">Arrastra un archivo o haz clic aquí</p>
+                        <span class="file-limits">PDF, DOCX, XLSX, PPTX, MD, CSV, JSON, HTML</span>
+                        <input type="file" id="file-input" name="file" accept=".pdf,.docx,.xlsx,.pptx,.md,.csv,.json,.html,.htm" style="display: none;">
+                    </div>
+                    
+                    <div class="selected-file-info" id="selected-file-info" style="display: none;">
+                        <span class="file-name" id="selected-file-name">archivo.pdf</span>
+                        <button type="button" class="btn-remove" id="btn-remove-file"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btn-upload" disabled>
+                        <span id="upload-btn-text">Indexar Documento</span>
+                        <span class="spinner" id="upload-spinner" style="display: none;"></span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Document List Section -->
+            <section class="sidebar-section docs-section">
+                <div class="section-title-row">
+                    <h3><i class="fa-solid fa-folder-open"></i> Docs Indexados</h3>
+                    <button id="btn-clear-db" class="btn-action-text" title="Limpiar base de datos">Limpiar</button>
+                </div>
+                <div class="doc-list-container">
+                    <ul class="doc-list" id="doc-list">
+                        <div class="no-docs-message">Cargando base de conocimiento...</div>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Connection Status -->
+            <div class="system-status">
+                <div class="status-indicator online" id="status-indicator"></div>
+                <span id="status-text">Conectado a la API</span>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="chat-title-info">
+                    <h1>Soporte & Documentación del Producto</h1>
+                    <p>Consulta los planes, integraciones, políticas de privacidad y más — impulsado por IA</p>
+                </div>
+                <div class="user-profile">
+                    <span class="user-badge"><i class="fa-solid fa-headset"></i> Soporte</span>
+                </div>
+            </header>
+
+            <!-- Message History -->
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome greeting -->
+                <div class="message system-msg">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>¡Hola! Soy el asistente de soporte de <strong>AluraCorp SaaS</strong>. Estoy aquí para responder tus dudas sobre el producto, precios, integraciones y políticas.</p>
+                        <p>Tengo cargada la documentación oficial. Prueba alguna de estas preguntas frecuentes:</p>
+                        
+                        <div class="quick-queries">
+                            <button class="quick-query-btn">¿Cuáles son los planes disponibles y sus precios?</button>
+                            <button class="quick-query-btn">¿Qué límite de peticiones por minuto tiene la API?</button>
+                            <button class="quick-query-btn">¿Cómo se almacenan y protegen los datos de los clientes?</button>
+                            <button class="quick-query-btn">¿Qué infraestructura de nube usa la plataforma?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Inputs -->
+            <footer class="chat-input-area">
+                <form id="chat-form" class="chat-form">
+                    <div class="input-controls">
+                        <select id="query-category-filter" class="category-filter-select" title="Filtrar por categoría">
+                            <option value="">Toda la Documentación</option>
+                            <option value="Operacional">Base de Conocimiento</option>
+                            <option value="Comunicación Interna">FAQ de Soporte</option>
+                            <option value="Legal">Legal y Privacidad</option>
+                            <option value="Marketing">Planes y Precios</option>
+                            <option value="Financiero">Métricas / Finanzas</option>
+                            <option value="Datos y Sistemas">Integración / API</option>
+                            <option value="Estratégico">Producto y Roadmap</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Pregunta sobre planes, API, privacidad, soporte técnico..." autocomplete="off" required>
+                        <button type="submit" class="btn-send" id="btn-send">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </footer>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
