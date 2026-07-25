@@ -1,0 +1,25 @@
+{
+    "modulo": "AluraCorp SaaS API Config",
+    "version_api": "v3.2.0",
+    "estado": "Activo",
+    "limites": {
+        "max_requests_per_minute": 5000,
+        "timeout_seconds": 15
+    },
+    "endpoints_principales": [
+        {
+            "ruta": "/api/v3/auth",
+            "metodo": "POST",
+            "descripcion": "Validación de tokens de acceso"
+        },
+        {
+            "ruta": "/api/v3/datos",
+            "metodo": "GET",
+            "descripcion": "Sincronización de registros de clientes"
+        }
+    ],
+    "soporte_errores": {
+        "error_token_expirado": "Código 401 - Debes refrescar el token de acceso llamando a /api/v3/auth",
+        "error_limite_excedido": "Código 429 - Has superado la cuota de peticiones por minuto"
+    }
+}

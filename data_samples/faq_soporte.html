@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Preguntas Frecuentes de Soporte - AluraCorp</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 20px; }
+        h1 { color: #2c3e50; }
+        .faq-item { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .question { font-weight: bold; color: #16a085; }
+    </style>
+</head>
+<body>
+    <h1>FAQ de Soporte Técnico y Errores Comunes</h1>
+    
+    <div class="faq-item">
+        <div class="question">¿Cómo resuelvo el error de token expirado en la integración API?</div>
+        <div class="answer">El error 401 indica que tu token de sesión caducó. Debes programar una petición automática a <code>/api/v3/auth</code> para obtener un nuevo token válido.</div>
+    </div>
+    
+    <div class="faq-item">
+        <div class="question">¿Qué pasa si mi aplicación recibe un código de error 429?</div>
+        <div class="answer">El error 429 significa que superaste el límite de 5000 peticiones por minuto. Implementa una lógica de reintento exponencial (exponential backoff) en tu código de integración.</div>
+    </div>
+    
+    <div class="faq-item">
+        <div class="question">¿Cuáles son los correos de contacto y extensiones oficiales del equipo?</div>
+        <div class="answer">
+            Puedes comunicarte con nosotros por las siguientes vías:<br>
+            - <strong>Recursos Humanos y Onboarding:</strong> talento-rh@aluracorp.com (Ext. 4010)<br>
+            - <strong>Finanzas y Facturación de Licencias:</strong> finanzas@aluracorp.com (Ext. 4020)<br>
+            - <strong>Soporte Técnico de API y Sistemas:</strong> soporte@aluracorp.com (Slack #soporte-ti)<br>
+            - <strong>Legal y Privacidad:</strong> compliance@aluracorp.com (Ext. 4030)
+        </div>
+    </div>
+</body>
+</html>

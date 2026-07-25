@@ -1,0 +1,33 @@
+# Variables de entorno con claves secretas — nunca subir al repositorio
+.env
+
+# Caché de bytecode de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Entorno virtual
+backend/venv/
+venv/
+env/
+
+# Documentos indexados en tiempo de ejecución — se regeneran automáticamente al iniciar
+backend/documents/
+
+# Base de datos vectorial generada en tiempo de ejecución
+backend/vector_store.json
+
+# Archivos de configuración de editores e IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
