@@ -25,6 +25,8 @@ const chatInput = document.getElementById('chat-input');
 const queryCategoryFilter = document.getElementById('query-category-filter');
 const statusIndicator = document.getElementById('status-indicator');
 const statusText = document.getElementById('status-text');
+const welcomeMessageContent = document.getElementById('welcome-message-content');
+const btnSend = document.getElementById('btn-send');
 
 // Archivo seleccionado pendiente de subir
 let selectedFile = null;
@@ -84,8 +86,39 @@ function getCategoryBadgeClass(category) {
 function renderDocuments(documents) {
     if (!documents || documents.length === 0) {
         docList.innerHTML = '<div class="no-docs-message">No hay documentos indexados.</div>';
+        
+        // Actualiza el mensaje de bienvenida invitando a subir archivos
+        welcomeMessageContent.innerHTML = `
+            <p><strong>¡Hola!</strong> Soy tu asistente de soporte de IA.</p>
+            <p style="color: #ffb703; margin: 10px 0;"><i class="fa-solid fa-triangle-exclamation"></i> Actualmente la base de conocimiento está vacía.</p>
+            <p>Por favor, usa el panel lateral para <strong>cargar e indexar documentos</strong> (PDF, CSV, HTML, etc.) para que pueda comenzar a responder tus preguntas corporativas.</p>
+        `;
+        chatInput.disabled = true;
+        chatInput.placeholder = "Carga documentos para habilitar el chat...";
+        if (btnSend) btnSend.disabled = true;
         return;
     }
+
+    // Habilitar chat si hay documentos
+    chatInput.disabled = false;
+    chatInput.placeholder = "Pregunta sobre planes, API, privacidad, soporte técnico...";
+    if (btnSend) btnSend.disabled = false;
+
+    // Restaurar saludo normal con sugerencias
+    welcomeMessageContent.innerHTML = `
+        <p>¡Hola! Soy el asistente de soporte de <strong>AluraCorp SaaS</strong>. Estoy aquí para responder tus dudas sobre el producto, precios, integraciones y políticas.</p>
+        <p>Tengo cargada la documentación oficial. Prueba alguna de estas preguntas frecuentes:</p>
+        
+        <div class="quick-queries" id="quick-queries-container">
+            <button class="quick-query-btn">¿Cuáles son los planes disponibles y sus precios?</button>
+            <button class="quick-query-btn">¿Qué límite de peticiones por minuto tiene la API?</button>
+            <button class="quick-query-btn">¿Cómo se almacenan y protegen los datos de los clientes?</button>
+            <button class="quick-query-btn">¿Qué infraestructura de nube usa la plataforma?</button>
+        </div>
+    `;
+
+    // Volver a enlazar los eventos de los botones rápidos creados dinámicamente
+    setupQuickQueries();
 
     docList.innerHTML = '';
     documents.forEach(doc => {

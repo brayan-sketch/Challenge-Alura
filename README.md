@@ -240,29 +240,36 @@ Los documentos de muestra corresponden a una plataforma SaaS. Estas son pregunta
 
 ---
 
-## Despliegue en Oracle Cloud Infrastructure (OCI)
+## Despliegue en la Nube
 
-### Guía de despliegue con Docker en OCI Compute
+El proyecto está contenerizado y configurado para desplegarse automáticamente en cualquier plataforma que soporte Docker.
 
-1. Crea una instancia de Compute en OCI (Always Free Tier disponible con Oracle Linux o Ubuntu).
-2. Abre el puerto 8000 en las reglas de seguridad de la VCN.
-3. Conéctate por SSH y ejecuta:
+### 🌐 Aplicación en Producción (Render)
+
+La aplicación ha sido desplegada con éxito en la nube de **Render** y está disponible en la siguiente dirección:
+
+👉 **[https://challenge-alura.onrender.com](https://challenge-alura.onrender.com)**
+
+> [!NOTE]  
+> **Nota sobre la Infraestructura:** Originalmente se contempló el uso de Oracle Cloud Infrastructure (OCI Compute). Sin embargo, debido a limitaciones severas de cuota y disponibilidad de capacidad en la capa gratuita (*Always Free Eligible* de la arquitectura ARM/Ampere) en la región de Latinoamérica (Bogotá), y siguiendo las orientaciones de los instructores de flexibilizar la nube utilizada, se optó por desplegar la imagen Docker de manera robusta y automática en **Render.com**.
+
+### Arquitectura de Despliegue
+1. **Contenedorización:** El entorno completo de FastAPI y la interfaz web están empaquetados en una imagen basada en `python:3.12-slim` (definida en el [Dockerfile](file:///c:/Users/braya/OneDrive/Documentos/Alura/Challenge%20Alura/Challenge-Alura/Dockerfile)).
+2. **Pipelines de CI/CD:** Render está enlazado directamente a la rama `main` del repositorio de GitHub. Cualquier cambio confirmado reconstruye y despliega la aplicación de forma continua en segundos.
+3. **Seguridad y Secretos:** Las claves de las APIs (`GEMINI_API_KEY`, `COHERE_API_KEY` y `GROQ_API_KEY`) se inyectan en tiempo de ejecución de forma segura desde las variables de entorno de la consola de Render, manteniendo el archivo `.env` fuera del control de versiones.
+
+---
+
+## Ejecución Local Alternativa con Docker
+
+Si deseas empaquetar y arrancar el servidor en un contenedor local para simular el entorno de producción, sigue estos comandos:
 
 ```bash
-sudo apt-get update && sudo apt-get install docker.io -y
-sudo systemctl start docker && sudo systemctl enable docker
-
-git clone https://github.com/brayan-sketch/Challenge-Alura.git
-cd Challenge-Alura
-
-# Crea el archivo .env con tus claves
-echo "GEMINI_API_KEY=tu_clave" > .env
-echo "COHERE_API_KEY=tu_clave" >> .env
-
+# 1. Construir la imagen de Docker
 docker build -t alura-ai-agent .
+
+# 2. Ejecutar el contenedor inyectando el archivo .env
 docker run -d -p 8000:8000 --env-file .env --name alura-agent alura-ai-agent
 ```
 
-4. Accede desde el navegador: `http://<IP-PUBLICA-OCI>:8000`
-
-> La evidencia del despliegue (URL pública y captura de pantalla) se agregará a este README una vez completado el deploy en OCI.
+Una vez iniciado, abre tu navegador en `http://localhost:8000`.
